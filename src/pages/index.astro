@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../components/ArticleCard.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Base from '../layouts/Base.astro';
+
+const writing = (await getCollection('writing')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const latestArticle = writing[0];
+---
+<Base description="Jia Wei Lwee is an AI-first revenue operator with an engineering foundation, working across enterprise sales, APAC renewals and practical AI.">
+  <section class="wrap home-hero" aria-labelledby="home-title">
+    <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Enterprise sales · APAC renewals · Applied AI</p>
+    <div class="hero-grid">
+      <h1 id="home-title">Engineering thinking.<br /> <span>Commercial judgment.</span></h1>
+      <p class="hero-intro">I’m Jia Wei Lwee. I work in enterprise sales and renewals, and I build AI workflows that help commercial teams keep track of what matters.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href="/projects/">Explore projects <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/resume/">View résumé <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="wrap home-section" aria-labelledby="latest-writing">
+    <div class="section-head">
+      <h2 id="latest-writing">Latest writing</h2>
+      <a class="text-link" href="/writing/">All writing <span aria-hidden="true">→</span></a>
+    </div>
+    <ArticleCard entry={latestArticle} />
+  </section>
+  <section class="wrap home-section" aria-labelledby="selected-projects">
+    <div class="section-head">
+      <h2 id="selected-projects">Selected projects</h2>
+      <a class="text-link" href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <ProjectList />
+  </section>
+</Base>

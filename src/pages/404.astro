@@ -1,0 +1,10 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <div class="wrap interior">
+    <PageHeading title="Page not found" description="Check the address or head back to the homepage." />
+    <a class="button" href="/">Go to homepage <span aria-hidden="true">→</span></a>
+  </div>
+</Base>

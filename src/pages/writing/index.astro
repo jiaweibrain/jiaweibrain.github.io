@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../../components/ArticleCard.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import Base from '../../layouts/Base.astro';
+
+const writing = (await getCollection('writing')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const description = 'Notes on AI, enterprise sales, and the systems behind commercial work.';
+---
+<Base title="Writing" description={description}>
+  <div class="wrap interior">
+    <PageHeading title="Writing" description={description} />
+    <section class="listing" aria-label="Articles">
+      {writing.map(entry => <ArticleCard heading="h2" entry={entry} />)}
+    </section>
+  </div>
+</Base>

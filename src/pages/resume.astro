@@ -1,0 +1,36 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import Base from '../layouts/Base.astro';
+import { linkedIn } from '../site';
+
+const description = 'Experience in enterprise sales, strategic account management and APAC renewals, backed by an engineering education.';
+---
+<Base title="Résumé" description={description}>
+  <article class="wrap interior resume">
+    <PageHeading title="Résumé" description={description} />
+    <div class="resume-entry">
+      <p class="eyebrow">Fireblocks</p>
+      <div>
+        <h2>APAC renewals &amp; strategic account management</h2>
+        <p>Led APAC renewals work and coordinated cross-functional teams through enterprise customer renewals and commercial discussions.</p>
+      </div>
+    </div>
+    <div class="resume-entry">
+      <p class="eyebrow">NeoAsia</p>
+      <div>
+        <h2>Direct sales</h2>
+        <p>Best Achiever of the Year, 2013, for the highest sales revenue among executives across the medical divisions.</p>
+      </div>
+    </div>
+    <div class="resume-entry">
+      <p class="eyebrow">National University of Singapore</p>
+      <div>
+        <h2>Engineering</h2>
+        <p>Undergraduate education at the National University of Singapore.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="button" href={linkedIn}>View LinkedIn profile <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</Base>

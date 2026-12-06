@@ -1,0 +1,15 @@
+---
+import PageHeading from '../../components/PageHeading.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import Base from '../../layouts/Base.astro';
+
+const description = 'Worked examples of how I design AI workflows for knowledge work and enterprise renewals.';
+---
+<Base title="Projects" description={description}>
+  <div class="wrap interior">
+    <PageHeading title="Projects" description={description} />
+    <section aria-label="Project examples">
+      <ProjectList heading="h2" />
+    </section>
+  </div>
+</Base>
