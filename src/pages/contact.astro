@@ -1,0 +1,14 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import Base from '../layouts/Base.astro';
+import { github, linkedIn } from '../site';
+
+const description = 'Get in touch about enterprise sales, AI workflows, or something I’ve written.';
+---
+<Base title="Contact" description={description}>
+  <PageHeading title="Contact" description={description} />
+  <ul class="inline-links">
+    <li><a href={linkedIn}>LinkedIn</a></li>
+    <li><a href={github}>GitHub</a></li>
+  </ul>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('writing')).map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'writing'> };
+const { Content } = await render(entry);
+const { title, description, date } = entry.data;
+---
+<Base title={title} description={description} date={date} section={{ title: 'Writing', href: '/writing/' }}>
+  <article>
+    <header class="page-heading">
+      <h1>{title}</h1>
+      <p class="meta"><time datetime={date}>{formatDate(date)}</time></p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

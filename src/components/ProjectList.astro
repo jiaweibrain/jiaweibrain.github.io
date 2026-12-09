@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<ul class="entry-list">
+  {projects.map(({ id, data }) => (
+    <li>
+      <a href={`/projects/${id}/`}>{data.title}</a>
+      <p>{data.description}</p>
+    </li>
+  ))}
+</ul>

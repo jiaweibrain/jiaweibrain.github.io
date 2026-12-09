@@ -1,0 +1,13 @@
+---
+import ExperienceList from '../components/ExperienceList.astro';
+import PageHeading from '../components/PageHeading.astro';
+import Base from '../layouts/Base.astro';
+import { linkedIn, owner } from '../site';
+
+const description = 'Experience in enterprise sales, strategic account management, and APAC renewals.';
+---
+<Base title="Résumé" description={description}>
+  <PageHeading title={`${owner} · Résumé`} description={description} />
+  <ExperienceList />
+  <p><a href={linkedIn}>LinkedIn profile</a></p>
+</Base>

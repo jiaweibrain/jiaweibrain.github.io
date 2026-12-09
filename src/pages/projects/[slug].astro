@@ -1,0 +1,23 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeading from '../../components/PageHeading.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'projects'> };
+const { Content } = await render(entry);
+const { title, description } = entry.data;
+---
+<Base title={title} description={description} section={{ title: 'Projects', href: '/projects/' }}>
+  <article>
+    <PageHeading title={title} description={description} />
+    <p class="meta">Worked example with synthetic data</p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

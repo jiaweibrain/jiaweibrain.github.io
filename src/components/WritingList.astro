@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDate } from '../site';
+
+const writing = (await getCollection('writing')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<ul class="entry-list">
+  {writing.map(({ id, data }) => (
+    <li>
+      <a href={`/writing/${id}/`}>{data.title}</a>
+      <time class="meta" datetime={data.date}>{formatDate(data.date)}</time>
+      <p>{data.description}</p>
+    </li>
+  ))}
+</ul>
