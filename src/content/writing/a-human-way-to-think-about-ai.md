@@ -2,9 +2,6 @@
 title: A human way to think about AI
 description: I use eyes, ears, memory, and hands to explain what an AI system can see, remember, and do.
 date: "2026-12-06"
-topic: Working with AI
-image: /images/ai-human-analogy.jpg
-imageAlt: A limestone head in profile with layered stone silhouettes behind it.
 ---
 
 When friends ask me how to use AI at work, I ask them to picture a new teammate. Imagine that person is smart and quick to pick things up. On their first day, what would you give them? Probably some messages to read, a few conversations to listen to, a place to keep notes, and a way to follow up.
@@ -48,4 +45,4 @@ Imagine I’m getting ready for a fictional renewal call. I ask the AI to read t
 
 That’s where I’d start with almost any workflow. Pick one task you already do, give the AI a few sources you trust, and see whether it can produce something you can check. If the useful context will matter next week, save it with the evidence. Once you’re comfortable with what it reads and how it uses it, decide which actions you’re willing to give it.
 
-<p class="editorial-note">AI assisted with drafting and cover art.</p>
+<p class="editorial-note">AI assisted with drafting.</p>

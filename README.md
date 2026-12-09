@@ -22,14 +22,3 @@ The workflow builds pull requests for review and deploys only from `main`. After
 ## Editorial review
 
 The launch draft includes one article and two worked examples with synthetic data. The résumé page is a public-facing summary. Confirm any additional metrics and check the article in Jia Wei’s voice before launch.
-
-## Article cover
-
-Generated with the built-in image tool and optimized as `public/images/ai-human-analogy.jpg`.
-
-<details>
-<summary>Generation prompt</summary>
-
-Photorealistic editorial art for a personal website essay about understanding AI with a human analogy. A single classical human head in profile, facing right, sculpted from warm ivory limestone with tactile fine grain, alongside three or four thin layered limestone forms that gently step back behind the head like pages of an archive. Small brushed brass pin details suggest connections. Quiet sculptural still life on a deep espresso brown monochrome studio backdrop with warm directional museum lighting from the left, beautiful subtle shadow and darkness on the edges. Wide landscape composition, art fills the central safe area so it can crop to a slightly wider cover; maintain large clean margins and intact head silhouette. Contemporary design journal, spare, thoughtful, elevated, detailed photo, no words, no signage, no logos, no robots, no futuristic interface.
-
-</details>

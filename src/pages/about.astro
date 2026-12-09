@@ -5,18 +5,12 @@ import Base from '../layouts/Base.astro';
 const description = 'I’m Jia Wei Lwee, a Singapore-based revenue operator with an engineering foundation.';
 ---
 <Base title="About" description={description}>
-  <article class="wrap interior">
-    <div class="reading">
-      <PageHeading title="About me" description={description} />
-      <div class="prose">
-        <p>My work spans enterprise sales, strategic account management, and APAC renewals. I enjoy the part where a complicated customer situation has to become a plan that sales, product, legal, and finance can act on together.</p>
-        <p>My engineering background shapes how I approach that work. I look for the information a decision depends on, where handoffs break down, and what can become a routine the team can repeat.</p>
-        <p>That’s also what drew me to AI. I’m interested in workflows that carry context across meetings, make it easier to check where a claim came from, and give people more time to make the calls that matter.</p>
-        <div class="actions">
-          <a class="button" href="/resume/">View résumé <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
+  <article>
+    <PageHeading title="About me" description={description} />
+    <div class="prose">
+      <p>My work spans enterprise sales, strategic account management, and APAC renewals. I enjoy the part where a complicated customer situation has to become a plan that sales, product, legal, and finance can act on together.</p>
+      <p>My engineering background shapes how I approach that work. I look for the information a decision depends on, where handoffs break down, and what can become a routine the team can repeat.</p>
+      <p>That’s also what drew me to AI. I’m interested in workflows that carry context across meetings, make it easier to check where a claim came from, and give people more time to make the calls that matter.</p>
     </div>
   </article>
 </Base>

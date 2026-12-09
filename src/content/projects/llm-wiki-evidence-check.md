@@ -1,8 +1,7 @@
 ---
 title: An evidence check for an LLM wiki
-description: A worked example of how a wiki can handle a changed decision and keep a traceable record of what came before.
+description: Update a decision in a wiki and preserve the earlier record and its source.
 order: 1
-kind: Knowledge systems · Synthetic example
 ---
 
 ## The problem

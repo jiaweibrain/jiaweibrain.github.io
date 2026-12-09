@@ -1,8 +1,7 @@
 ---
 title: A renewal brief with source links
-description: A worked example of turning contract, email, and meeting evidence into a short, reviewable plan for a renewal.
+description: Turn contracts, email, and meeting notes into a reviewable renewal plan.
 order: 2
-kind: Revenue workflows · Synthetic example
 ---
 
 ## The problem

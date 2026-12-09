@@ -3,17 +3,12 @@ import PageHeading from '../components/PageHeading.astro';
 import Base from '../layouts/Base.astro';
 import { github, linkedIn } from '../site';
 
-const description = 'For enterprise sales opportunities, AI workflow projects, or conversations about something I’ve written, reach me on LinkedIn.';
+const description = 'Get in touch about enterprise sales, AI workflows, or something I’ve written.';
 ---
 <Base title="Contact" description={description}>
-  <div class="wrap interior">
-    <div class="reading">
-      <PageHeading title="Let’s talk." description={description} />
-      <div class="actions">
-        <a class="button" href={linkedIn}>Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href={github}>Find me on GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="contact-location">Based in Singapore.</p>
-    </div>
-  </div>
+  <PageHeading title="Contact" description={description} />
+  <ul class="inline-links">
+    <li><a href={linkedIn}>LinkedIn</a></li>
+    <li><a href={github}>GitHub</a></li>
+  </ul>
 </Base>

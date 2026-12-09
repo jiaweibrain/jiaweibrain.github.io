@@ -1,20 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 
-const { heading: Heading = 'h3' } = Astro.props as { heading?: 'h2' | 'h3' };
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<ul class="project-list">
+<ul class="entry-list">
   {projects.map(({ id, data }) => (
     <li>
-      <a class="project-row" href={`/projects/${id}/`}>
-        <div>
-          <p class="eyebrow">{data.kind}</p>
-          <Heading>{data.title}</Heading>
-          <p>{data.description}</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a>
+      <a href={`/projects/${id}/`}>{data.title}</a>
+      <p>{data.description}</p>
     </li>
   ))}
 </ul>

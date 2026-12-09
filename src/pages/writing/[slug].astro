@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, owner } from '../../site';
+import { formatDate } from '../../site';
 
 export async function getStaticPaths() {
   return (await getCollection('writing')).map(entry => ({
@@ -12,20 +12,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: CollectionEntry<'writing'> };
 const { Content } = await render(entry);
-const { title, description, topic, date, image, imageAlt } = entry.data;
+const { title, description, date } = entry.data;
 ---
-<Base title={title} description={description} image={image} imageAlt={imageAlt} type="article" date={date}>
-  <article class="wrap article">
-    <header class="article-head reading">
-      <a class="back-link" href="/writing/"><span aria-hidden="true">←</span> Writing</a>
-      <p class="eyebrow">{topic}</p>
+<Base title={title} description={description} date={date} section={{ title: 'Writing', href: '/writing/' }}>
+  <article>
+    <header class="page-heading">
       <h1>{title}</h1>
-      <p class="lede">{description}</p>
-      <p class="byline">{owner}<span aria-hidden="true">·</span><time datetime={date}>{formatDate(date)}</time></p>
+      <p class="meta"><time datetime={date}>{formatDate(date)}</time></p>
     </header>
-    <img class="article-cover" src={image} width="1536" height="1024" alt={imageAlt} decoding="async" />
-    <div class="reading prose">
-      <Content />
-    </div>
+    <div class="prose"><Content /></div>
   </article>
 </Base>
