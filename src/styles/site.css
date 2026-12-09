@@ -87,20 +87,6 @@ main:focus { outline: none; }
 .prose ul, .prose ol { padding-inline-start: 1.4em; }
 .prose li + li { margin-block-start: .3em; }
 
-.model-map {
-  margin-block: 1.2rem 1.5rem;
-  border-block-start: 1px solid #ccd1d6;
-}
-.model-map > div {
-  display: grid;
-  grid-template-columns: minmax(6rem, 2fr) 3fr;
-  gap: .75rem;
-  padding-block: .35rem;
-  border-block-end: 1px solid #ccd1d6;
-}
-.model-map dt { font-weight: 600; }
-.model-map dd { margin: 0; }
-
 details {
   padding-block: .55rem;
   border-block: 1px solid #ccd1d6;
@@ -125,4 +111,19 @@ blockquote {
 @media print {
   .breadcrumb, .skip-link { display: none; }
   .page { width: 100%; padding: 0; }
+}
+
+.article-diagram {
+  margin: 1.25rem 0;
+}
+
+.article-diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.article-diagram figcaption {
+  margin-top: .35rem;
+  font-size: .875rem;
 }
