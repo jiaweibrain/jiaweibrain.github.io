@@ -2,6 +2,7 @@
 title: An evidence check for an LLM wiki
 description: Update a decision in a wiki and preserve the earlier record and its source.
 order: 1
+synthetic: true
 ---
 
 ## The problem

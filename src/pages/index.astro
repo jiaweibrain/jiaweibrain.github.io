@@ -1,32 +1,25 @@
 ---
-import ExperienceList from '../components/ExperienceList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import WritingList from '../components/WritingList.astro';
 import Base from '../layouts/Base.astro';
 import { github, linkedIn, owner } from '../site';
 
-const introduction = 'I work in enterprise sales and renewals in Asia-Pacific. I have an engineering background and build AI workflows for commercial teams.';
+const introduction = 'I’m an engineer by training with more than a decade in go-to-market roles across frontline sales, account management, and renewals. I’ve worked in medical aesthetics, AI for construction, and blockchain SaaS. I bring a systems approach to customer-facing work, building repeatable ways to turn scattered information into clear next steps. Here I write about how I put that into practice with AI, from designing workflows to spot renewal risks earlier to building a personal knowledge base (AI 2nd Brain) that has augmented productivity in my personal life.';
+const description = 'Jia Wei Lwee writes about AI workflows, enterprise renewals, and building a personal AI knowledge base.';
 ---
-<Base description={introduction}>
+<Base description={description}>
   <header class="page-heading">
     <h1>{owner}</h1>
-    <p>{introduction} I’m based in Singapore.</p>
+    <p>{introduction}</p>
   </header>
-
-  <section class="home-section" aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-    <ExperienceList />
-    <p><a href="/resume/">Résumé</a></p>
-  </section>
 
   <section class="home-section" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <p>Worked examples with synthetic data.</p>
     <ProjectList />
   </section>
 
   <section class="home-section" aria-labelledby="writing">
-    <h2 id="writing">Writing</h2>
+    <h2 id="writing">Blog</h2>
     <WritingList />
   </section>
 

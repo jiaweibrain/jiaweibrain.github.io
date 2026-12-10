@@ -12,7 +12,7 @@ That’s the analogy I use when I’m figuring out where AI fits into work I alr
 
 <figure class="article-diagram">
   <img src="/images/ai-workflows/four-questions.png" alt="Eyes and ears take in email, Slack, or transcripts. A language model makes sense of those inputs. A linked wiki stores what the model can read and update. Tools take permitted actions." width="1500" height="404" loading="lazy" decoding="async" />
-  <figcaption><a href="/images/ai-workflows/four-questions.png">View framework diagram at full size</a></figcaption>
+  <figcaption><a href="/images/ai-workflows/four-questions.png" target="_blank" rel="noopener">View framework diagram at full size (new tab)</a></figcaption>
 </figure>
 
 **Eyes and ears.** What would I look at if I were doing this myself? Pick the sources you trust and decide when the workflow should look at them. That could mean checking the CRM when a deal closes, or checking event listings once a week.
@@ -37,7 +37,7 @@ Here’s how I’d build out the loop. On a schedule, the workflow checks the CR
 
 <figure class="article-diagram">
   <img src="/images/ai-workflows/renewals.png" alt="Spot new accounts in the CRM, find gaps and draft questions, send approved team check-ins, then save replies in the account wiki. Use the accumulated history to flag risks, opportunities, and next steps." width="1500" height="314" loading="lazy" decoding="async" />
-  <figcaption><a href="/images/ai-workflows/renewals.png">View renewals diagram at full size</a></figcaption>
+  <figcaption><a href="/images/ai-workflows/renewals.png" target="_blank" rel="noopener">View renewals diagram at full size (new tab)</a></figcaption>
 </figure>
 
 At the next check-in, the AI compares the latest reply with that history. A delayed rollout could be a risk. A second team asking about the product could be an expansion opportunity. I’d want each flag to come with the evidence, a suggested owner and a next step, so I can decide where to spend my time before renewal.
@@ -50,7 +50,7 @@ Say I sell onboarding software and a contact’s company is hiring implementatio
 
 <figure class="article-diagram">
   <img src="/images/ai-workflows/sales-prospecting.png" alt="Read connections and company sites, check for signs of product fit, queue outreach for seller review, then save replies and prospect context. Use replies to tailor demos and product materials." width="1500" height="314" loading="lazy" decoding="async" />
-  <figcaption><a href="/images/ai-workflows/sales-prospecting.png">View sales prospecting diagram at full size</a></figcaption>
+  <figcaption><a href="/images/ai-workflows/sales-prospecting.png" target="_blank" rel="noopener">View sales prospecting diagram at full size (new tab)</a></figcaption>
 </figure>
 
 The reply is where the useful context comes from. If the prospect tells me that key details get lost between sales and implementation, I’d save that in the wiki with the conversation history. The next thing the AI drafts can be a demo walkthrough or a one-pager built around that exact handoff, using examples I can back up.
@@ -63,7 +63,7 @@ When I mark an event as Interested, that’s my go-ahead for the workflow to reg
 
 <figure class="article-diagram">
   <img src="/images/ai-workflows/event-discovery.png" alt="Read event listings and organizer pages, rank events by topic, date, and location, register after marking Interested, then file Plaud notes in the personal wiki. Use event takeaways to guide the next search." width="1500" height="314" loading="lazy" decoding="async" />
-  <figcaption><a href="/images/ai-workflows/event-discovery.png">View event discovery diagram at full size</a></figcaption>
+  <figcaption><a href="/images/ai-workflows/event-discovery.png" target="_blank" rel="noopener">View event discovery diagram at full size (new tab)</a></figcaption>
 </figure>
 
 At the event, I’d use Plaud to record discussions and presentations where recording is allowed. The transcripts feed my personal LLM wiki, where I can keep source-linked takeaways and questions worth following up on. The next search can use those notes to find events that go deeper into what I’m actually curious about.

@@ -14,7 +14,7 @@ const { entry } = Astro.props as { entry: CollectionEntry<'writing'> };
 const { Content } = await render(entry);
 const { title, description, date } = entry.data;
 ---
-<Base title={title} description={description} date={date} section={{ title: 'Writing', href: '/writing/' }}>
+<Base title={title} description={description} date={date} section={{ title: 'Blog', href: '/writing/' }}>
   <article>
     <header class="page-heading">
       <h1>{title}</h1>

@@ -9,7 +9,6 @@ const writing = (await getCollection('writing')).sort((a, b) => b.data.date.loca
     <li>
       <a href={`/writing/${id}/`}>{data.title}</a>
       <time class="meta" datetime={data.date}>{formatDate(data.date)}</time>
-      <p>{data.description}</p>
     </li>
   ))}
 </ul>

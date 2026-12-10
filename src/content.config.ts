@@ -18,6 +18,8 @@ const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '*.md' }),
   schema: summary.extend({
     order: z.number().int(),
+    repository: z.url({ protocol: /^https$/, hostname: /^github\.com$/ }).optional(),
+    synthetic: z.boolean().optional(),
   }),
 });
 

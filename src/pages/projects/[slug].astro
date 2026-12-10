@@ -12,12 +12,13 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: CollectionEntry<'projects'> };
 const { Content } = await render(entry);
-const { title, description } = entry.data;
+const { title, description, repository, synthetic } = entry.data;
 ---
 <Base title={title} description={description} section={{ title: 'Projects', href: '/projects/' }}>
   <article>
     <PageHeading title={title} description={description} />
-    <p class="meta">Worked example with synthetic data</p>
+    {synthetic && <p class="meta">Worked example with synthetic data</p>}
     <div class="prose"><Content /></div>
+    {repository && <p><a href={repository}>View {title} on GitHub</a></p>}
   </article>
 </Base>

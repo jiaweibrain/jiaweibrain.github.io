@@ -2,6 +2,7 @@
 title: A renewal brief with source links
 description: Turn contracts, email, and meeting notes into a reviewable renewal plan.
 order: 2
+synthetic: true
 ---
 
 ## The problem
