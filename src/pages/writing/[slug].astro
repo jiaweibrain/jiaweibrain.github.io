@@ -1,5 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleShare from '../../components/ArticleShare.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../site';
 
@@ -12,14 +13,17 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: CollectionEntry<'writing'> };
 const { Content } = await render(entry);
-const { title, description, date } = entry.data;
+const { title, description, date, shareImage } = entry.data;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
-<Base title={title} description={description} date={date} section={{ title: 'Blog', href: '/writing/' }}>
+<Base title={title} description={description} date={date} shareImage={shareImage} section={{ title: 'Blog', href: '/writing/' }}>
   <article>
     <header class="page-heading">
       <h1>{title}</h1>
       <p class="meta"><time datetime={date}>{formatDate(date)}</time></p>
+      <ArticleShare title={title} url={url} label="Share this article from the top" />
     </header>
     <div class="prose"><Content /></div>
+    <ArticleShare title={title} url={url} label="Share this article from the bottom" />
   </article>
 </Base>

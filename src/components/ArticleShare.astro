@@ -1,0 +1,116 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  label: string;
+}
+
+const { title, url, label } = Astro.props;
+const linkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${title}\n${url}`)}`;
+const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+---
+<div class="article-share" role="group" aria-label={label} data-article-share data-title={title} data-url={url}>
+  <div class="share-options">
+    <span aria-hidden="true">Share</span>
+    <a href={linkedIn} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (new tab)">LinkedIn</a>
+    <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (new tab)">WhatsApp</a>
+    <a href={email} aria-label="Share by email">Email</a>
+    <button type="button" data-copy hidden>Copy link</button>
+    <button type="button" data-native-share hidden>More options</button>
+  </div>
+  <p class="share-status" role="status"></p>
+  <input class="share-address" aria-label="Article link" type="text" value={url} readonly hidden />
+</div>
+
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-article-share]')) {
+    const { title, url } = group.dataset;
+    const copy = group.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const nativeShare = group.querySelector<HTMLButtonElement>('[data-native-share]')!;
+    const status = group.querySelector<HTMLElement>('[role="status"]')!;
+    const address = group.querySelector<HTMLInputElement>('.share-address')!;
+
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.value);
+        address.hidden = true;
+        status.textContent = 'Link copied.';
+      } catch {
+        address.hidden = false;
+        address.focus();
+        address.select();
+        status.textContent = 'Copy the selected link.';
+      }
+    });
+
+    const shareData = { title, url };
+    if (navigator.share && navigator.canShare?.(shareData) !== false) {
+      nativeShare.hidden = false;
+      nativeShare.addEventListener('click', async () => {
+        status.textContent = '';
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (!(error instanceof DOMException && error.name === 'AbortError')) {
+            status.textContent = 'Choose a sharing link or copy the article URL.';
+          }
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .article-share {
+    margin-block: 1rem 1.5rem;
+  }
+
+  .share-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    font-size: .875rem;
+  }
+
+  .share-options span {
+    margin-inline-end: .2rem;
+    font-weight: 600;
+  }
+
+  .share-options a,
+  .share-options button {
+    padding: .24rem .6rem;
+    border: 1px solid #ccd1d6;
+    border-radius: .25rem;
+    background: #fff;
+    color: #174c93;
+    font: inherit;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .share-options a:hover,
+  .share-options button:hover {
+    text-decoration: underline;
+  }
+
+  .share-status {
+    margin: 0;
+    font-size: .875rem;
+  }
+
+  .share-status:not(:empty),
+  .share-address {
+    margin-top: .45rem;
+  }
+
+  .share-address {
+    width: 100%;
+    padding: .35rem;
+    font: inherit;
+  }
+</style>

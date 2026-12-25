@@ -11,6 +11,7 @@ const writing = defineCollection({
   loader: glob({ base: './src/content/writing', pattern: '*.md' }),
   schema: summary.extend({
     date: z.iso.date(),
+    shareImage: z.string().startsWith('/images/').optional(),
   }),
 });
 
